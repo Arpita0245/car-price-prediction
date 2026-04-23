@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Predictor</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 15px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #222;
+            font-weight: bold;
+            background: #f0f4ff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🚗 Car Price Predictor</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Insurance Type</label>
+        <select name="insurance" required>
+            <option value="">Select</option>
+            <option>Comprehensive</option>
+            <option>Third Party insurance</option>
+            <option>Zero Dep</option>
+            <option>Not Available</option>
+        </select>
+
+        <label>Fuel Type</label>
+        <select name="fuel" required>
+            <option value="">Select</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>CNG</option>
+            <option>Electric</option>
+        </select>
+
+        <label>KMS Driven</label>
+        <input type="number" name="kms" placeholder="Enter kilometers" required>
+
+        <label>Ownership</label>
+        <select name="owner" required>
+            <option value="">Select</option>
+            <option>First Owner</option>
+            <option>Second Owner</option>
+            <option>Third Owner</option>
+        </select>
+
+        <label>Transmission</label>
+        <select name="transmission" required>
+            <option value="">Select</option>
+            <option>Manual</option>
+            <option>Automatic</option>
+        </select>
+
+        <button type="submit">🔍 Predict Price</button>
+    </form>
+
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+
+    <div class="footer">
+        Developed using Machine Learning & Flask
+    </div>
+</div>
+
+</body>
+</html>
